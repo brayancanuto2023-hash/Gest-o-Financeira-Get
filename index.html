@@ -2098,7 +2098,7 @@
                 });
 
                 const sobrado = totalEntradas - totalSaidas;
-                state.saldoPermanente += sobrado;
+                state.saldoPermanente = 0;
 
                 const dateNow = new Date();
                 const period = `${dateNow.getMonth() + 1}/${dateNow.getFullYear()}`;
