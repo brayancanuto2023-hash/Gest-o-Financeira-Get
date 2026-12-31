@@ -1545,21 +1545,7 @@
             renderUsers();
             renderHistory();
         }
-           function getResponsavelPDF() {
-  const nome =
-    localStorage.getItem('usuarioLogadoNome') ||
-    window.currentUser?.nome ||
-    window.state?.usuario?.nome ||
-    'Brayan Canuto';
 
-  const cargo =
-    localStorage.getItem('usuarioLogadoCargo') ||
-    window.currentUser?.cargo ||
-    window.state?.usuario?.cargo ||
-    'ADM Geral';
-
-  return `${nome} — ${cargo}`;
-}
         function updateDashboard() {
             let totalEntradas = 0;
             let totalSaidas = 0;
