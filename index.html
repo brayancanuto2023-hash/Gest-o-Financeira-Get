@@ -1561,13 +1561,13 @@
             let totalPatrimonio = 0;
             state.patrimonio.forEach(p => totalPatrimonio += parseFloat(p.valor));
 
-            document.getElementById('dash-saldo').innerText = `R$ ${saldoTotalAtual.toFixed(2)}`;
-            document.getElementById('dash-entradas').innerText = `R$ ${totalEntradas.toFixed(2)}`;
-            document.getElementById('dash-saidas').innerText = `R$ ${totalSaidas.toFixed(2)}`;
-            document.getElementById('dash-patrimonio').innerText = `R$ ${totalPatrimonio.toFixed(2)}`;
+            document.getElementById('dash-saldo').innerText = formatBRL(saldoTotalAtual);
+            document.getElementById('dash-entradas').innerText = formatBRL(totalEntradas);
+            document.getElementById('dash-saidas').innerText = formatBRL(totalSaidas);
+            document.getElementById('dash-patrimonio').innerText = formatBRL(totalPatrimonio);
 
             document.getElementById('transparency-summary').innerHTML = `
-                Neste mês, a Igreja GETSÊMANI arrecadou <strong>R$ ${totalEntradas.toFixed(2)}</strong>, registrou <strong>R$ ${totalSaidas.toFixed(2)}</strong> em saídas operacionais, obtendo o balanço mensal de <strong>R$ ${saldoMes.toFixed(2)}</strong>. O Saldo Total em Caixa acumulado é de <strong>R$ ${saldoTotalAtual.toFixed(2)}</strong>.
+                Neste mês, a Igreja GETSÊMANI arrecadou <strong>${formatBRL(totalEntradas)}</strong>, registrou <strong>${formatBRL(totalSaidas)}</strong> em saídas operacionais...
             `;
 
             renderCharts(totalEntradas, totalSaidas);
